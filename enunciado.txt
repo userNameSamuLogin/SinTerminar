@@ -1,0 +1,271 @@
+La empresa TechSolutions S.A. se dedica a la comercialización de productos tecnológicos en todo el país.
+
+Actualmente, la empresa registra todas las ventas realizadas en un archivo de texto. Debido al crecimiento de las operaciones, la gerencia necesita desarrollar una herramienta que permita analizar el desempeño comercial de la empresa, identificar productos rentables, calcular comisiones de vendedores y detectar situaciones que requieran revisión.
+
+El sistema deberá desarrollarse en Java aplicando los conceptos vistos en la materia:
+
+Clases y ObjetosEncapsulamientoHerenciaPolimorfismoLectura de ArchivosListasStreamsInterfacesLógica de negocioObjetivo
+
+Desarrollar una aplicación que permita:
+
+Leer información desde un archivo de texto.Convertir cada línea en un objeto.Utilizar herencia para representar distintos tipos de venta.Aplicar polimorfismo para calcular importes finales.Resolver consultas y reportes utilizando Streams.Archivo de Entrada
+
+El sistema deberá leer un archivo llamado:
+
+ventas.txt
+
+idVenta;tipoVenta;producto;categoria;cantidad;precioUnitario;costoUnitario;vendedor;zona
+
+1;EFECTIVO;Mouse Logitech;Accesorios;10;25000;12000;Gomez;Sur2;TARJETA;Notebook Lenovo;Computacion;2;850000;620000;Martinez;Norte3;TRANSFERENCIA;Monitor Samsung;Computacion;3;320000;210000;Lopez;Centro4;TARJETA;Teclado Redragon;Accesorios;5;45000;25000;Martinez;Norte5;EFECTIVO;Notebook HP;Computacion;1;920000;700000;Gomez;Sur
+
+Reglas de NegocioVentaEfectivo
+
+Aplica un descuento del 10%.
+
+importeFinal = importeBruto - 10%
+
+VentaTarjeta
+
+Aplica un recargo del 8%.
+
+importeFinal = importeBruto + 8%
+
+VentaTransferencia
+
+No aplica descuentos ni recargos.
+
+importeFinal = importeBruto
+
+Lectura del Archivo
+
+Según el valor de:
+
+tipoVenta
+
+deberá crearse el objeto correspondiente.
+
+Ejemplo:
+
+EFECTIVO → VentaEfectivo
+
+TARJETA → VentaTarjeta
+
+TRANSFERENCIA → VentaTransferencia
+
+Todas las ventas deberán almacenarse en:
+
+List ventas
+
+Parte 1 – Consultas Básicas
+
+Resolver utilizando Streams.
+
+Punto 1
+
+Mostrar todas las ventas.
+
+Punto 2
+
+Mostrar únicamente los nombres de los productos.
+
+Punto 3
+
+Mostrar las ventas cuyo importe bruto sea superior a $500.000.
+
+Punto 4
+
+Mostrar las ventas cuya ganancia sea superior a $200.000.
+
+Punto 5
+
+Obtener una lista con todos los productos en mayúscula.
+
+Punto 6
+
+Contar cuántas ventas fueron realizadas con tarjeta.
+
+Punto 7
+
+Obtener la venta con mayor importe final.
+
+Punto 8
+
+Obtener la venta con menor ganancia.
+
+Punto 9
+
+Buscar la primera venta cuyo importe final supere $1.000.000.
+
+Punto 10
+
+Verificar si existe alguna venta con pérdida
+
+Parte 2 – RentabilidadClasificación de ventas
+
+Toda venta deberá clasificarse según su margen de ganancia.
+
+Riesgosa
+
+Margen menor al 10%
+
+Normal
+
+Margen entre 10% y 25%
+
+Rentable
+
+Margen superior al 25%
+
+Punto 11
+
+Mostrar todas las ventas riesgosas.
+
+Punto 12
+
+Mostrar todas las ventas rentables.
+
+Punto 13
+
+Calcular cuántas ventas existen de cada categoría.
+
+Parte 3 – Comisión de Vendedores
+
+La empresa paga comisiones según la ganancia obtenida.
+
+Comisión 3%
+
+Ganancia menor a $100.000
+
+Comisión 5%
+
+Ganancia entre $100.000 y $500.000
+
+Comisión 8%
+
+Ganancia superior a $500.000
+
+Punto 14
+
+Calcular la comisión de cada venta.
+
+Punto 15
+
+Calcular la comisión total a pagar.
+
+Punto 16
+
+Determinar qué vendedor acumuló mayor comisión.
+
+Parte 4 – Alertas Comerciales
+
+Una venta deberá marcarse como:
+
+VENTA A REVISAR
+
+si cumple al menos una condición:
+
+Regla 1
+
+Tiene pérdida.
+
+Regla 2
+
+Su margen es menor al 10%.
+
+Regla 3
+
+El importe final supera $1.000.000 y la ganancia es menor a $100.000.
+
+Regla 4
+
+La cantidad vendida es mayor a 10 y el margen es menor al 15%
+
+Punto 17
+
+Obtener una lista con todas las ventas a revisar.
+
+Punto 18
+
+Contar cuántas ventas requieren revisión.
+
+Parte 5 – Ranking de VendedoresPunto 19
+
+Calcular para cada vendedor:
+
+Facturación totalGanancia totalCantidad de ventasTicket promedioComisión total
+
+Punto 20
+
+Determinar:
+
+Vendedor con mayor facturaciónVendedor con mayor gananciaVendedor con menor margen promedio
+
+Parte 6 – Análisis por ZonaPunto 21
+
+Calcular para cada zona:
+
+Facturación totalGanancia totalCantidad de ventas
+
+Punto 22
+
+Determinar:
+
+Zona con mayor gananciaZona con mayor facturación
+
+Parte 7 – Productos Destacados
+
+Un producto será considerado:
+
+Destacado
+
+Si cumple todas las condiciones:
+
+Importe final superior a $500.000Margen superior al 25%Cantidad vendida mayor o igual a 2
+
+Problemático
+
+Si cumple alguna de las condiciones:
+
+Tiene pérdidaMargen menor al 10%Cantidad menor o igual a 1 y precio superior a $500.000
+
+Punto 23
+
+Generar una lista de productos destacados.
+
+Punto 24
+
+Generar una lista de productos problemáticos.
+
+Punto 25
+
+Mostrar los productos destacados ordenados por ganancia de mayor a menor.
+
+Parte 8 – Reporte Ejecutivo Final
+
+Generar un reporte que muestre:
+
+acturación total de la empresa
+
+Ganancia total de la empresa
+
+Margen promedio general
+
+Comisión total a pagar
+
+Cantidad de ventas riesgosas
+
+Cantidad de ventas rentables
+
+Cantidad de ventas a revisar
+
+Vendedor con mayor ganancia
+
+Vendedor con mayor facturación
+
+Zona con mayor ganancia
+
+Zona con mayor facturación
+
+Producto con mayor importe final
+
+Producto con menor margen de gananci

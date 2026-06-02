@@ -1,0 +1,49 @@
+
+package model;
+
+public class Venta {
+    private int idVenta;
+    private TipoVenta tipoVenta; // La clase que creaste con id y descripcion
+    private Producto producto;
+    private int cantidad;
+    private double precioUnitario;
+    private double costoUnitario;
+    private String vendedor;
+    private String zona;
+
+    public Venta() {}
+
+    // --- LÓGICA DE NEGOCIO EN UN SOLO LUGAR ---
+
+    public double getImporteBruto() {
+        return this.cantidad * this.precioUnitario;
+    }
+
+    public double getImporteFinal() {
+        // Obtenemos el texto ("EFECTIVO", "TARJETA", etc.) de tu clase TipoVenta
+        String descripcionTipo = this.tipoVenta.getDescripcion().toUpperCase().trim();
+
+        switch (descripcionTipo) {
+            case "EFECTIVO":
+                return getImporteBruto() * 0.90; // -10%
+            case "TARJETA":
+                return getImporteBruto() * 1.08; // +8%
+            case "TRANSFERENCIA":
+            default:
+                return getImporteBruto(); // Sin cambios
+        }
+    }
+
+    public double getGanancia() {
+        return getImporteFinal() - (this.cantidad * this.costoUnitario);
+    }
+
+    public double getMargenGanancia() {
+        if (getImporteFinal() == 0) return 0;
+        return (getGanancia() / getImporteFinal()) * 100;
+    }
+
+    ///....
+
+
+}
